@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ölümün Səsi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .cover-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 700px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cover-container:hover {
+            transform: scale(1.05);
+        }
+
+        .cover-scene {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-source {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 200, 100, 0.8) 0%, rgba(255, 150, 50, 0.4) 30%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: pulse-light 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-light {
+            0%, 100% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        .fog {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.05) 25%, 
+                rgba(255, 255, 255, 0.1) 50%, 
+                rgba(255, 255, 255, 0.05) 75%, 
+                transparent 100%);
+            filter: blur(10px);
+        }
+
+        .fog-1 {
+            bottom: 0;
+            animation: fog-move-1 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        .fog-2 {
+            bottom: 10%;
+            animation: fog-move-2 25s linear infinite;
+            opacity: 0.2;
+        }
+
+        .fog-3 {
+            bottom: 20%;
+            animation: fog-move-3 30s linear infinite;
+            opacity: 0.15;
+        }
+
+        @keyframes fog-move-1 {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        @keyframes fog-move-2 {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes fog-move-3 {
+            0% { transform: translateX(-25%); }
+            100% { transform: translateX(-75%); }
+        }
+
+        .human-silhouette {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .head {
+            width: 60px;
+            height: 70px;
+            background: #000;
+            border-radius: 50% 50% 45% 45%;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .neck {
+            width: 30px;
+            height: 20px;
+            background: #000;
+            margin: 0 auto;
+        }
+
+        .body {
+            width: 100px;
+            height: 150px;
+            background: #000;
+            border-radius: 50px 50px 0 0;
+            margin: 0 auto;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+        }
+
+        .left-arm, .right-arm {
+            width: 25px;
+            height: 100px;
+            background: #000;
+            position: absolute;
+            top: 90px;
+            border-radius: 15px;
+        }
+
+        .left-arm {
+            left: -15px;
+            transform: rotate(-15deg);
+        }
+
+        .right-arm {
+            right: -15px;
+            transform: rotate(15deg);
+        }
+
+        .left-leg, .right-leg {
+            width: 30px;
+            height: 120px;
+            background: #000;
+            position: absolute;
+            bottom: -120px;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .left-leg {
+            left: 20px;
+        }
+
+        .right-leg {
+            right: 20px;
+        }
+
+        /* Sound waves around the silhouette */
+        .sound-waves {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            z-index: 5;
+        }
+
+        .sound-wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid rgba(100, 150, 200, 0.4);
+            border-radius: 50%;
+            animation: sound-pulse 3s ease-out infinite;
+        }
+
+        .sound-wave:nth-child(1) {
+            width: 150px;
+            height: 150px;
+            animation-delay: 0s;
+        }
+
+        .sound-wave:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            animation-delay: 0.5s;
+        }
+
+        .sound-wave:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            animation-delay: 1s;
+        }
+
+        .sound-wave:nth-child(4) {
+            width: 300px;
+            height: 300px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes sound-pulse {
+            0% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 0.4;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        /* Floating sound symbols */
+        .sound-symbols {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 8;
+            pointer-events: none;
+        }
+
+        .sound-symbol {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(150, 180, 220, 0.6);
+            animation: float-symbol 6s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(150, 180, 220, 0.8);
+        }
+
+        .sound-symbol:nth-child(1) {
+            left: 15%;
+            top: 30%;
+            animation-delay: 0s;
+        }
+
+        .sound-symbol:nth-child(2) {
+            right: 15%;
+            top: 35%;
+            animation-delay: 1.5s;
+        }
+
+        .sound-symbol:nth-child(3) {
+            left: 20%;
+            top: 50%;
+            animation-delay: 3s;
+        }
+
+        .sound-symbol:nth-child(4) {
+            right: 20%;
+            top: 55%;
+            animation-delay: 4.5s;
+        }
+
+        .sound-symbol:nth-child(5) {
+            left: 10%;
+            top: 70%;
+            animation-delay: 2s;
+        }
+
+        .sound-symbol:nth-child(6) {
+            right: 10%;
+            top: 75%;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes float-symbol {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            20% {
+                opacity: 0.8;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Audio frequency bars */
+        .frequency-bars {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 4px;
+            z-index: 8;
+        }
+
+        .freq-bar {
+            width: 3px;
+            background: rgba(100, 150, 200, 0.6);
+            border-radius: 2px;
+            animation: freq-bounce 0.8s ease-in-out infinite;
+        }
+
+        .freq-bar:nth-child(1) { height: 20px; animation-delay: 0s; }
+        .freq-bar:nth-child(2) { height: 30px; animation-delay: 0.1s; }
+        .freq-bar:nth-child(3) { height: 25px; animation-delay: 0.2s; }
+        .freq-bar:nth-child(4) { height: 35px; animation-delay: 0.3s; }
+        .freq-bar:nth-child(5) { height: 40px; animation-delay: 0.4s; }
+        .freq-bar:nth-child(6) { height: 35px; animation-delay: 0.5s; }
+        .freq-bar:nth-child(7) { height: 25px; animation-delay: 0.6s; }
+        .freq-bar:nth-child(8) { height: 30px; animation-delay: 0.7s; }
+        .freq-bar:nth-child(9) { height: 20px; animation-delay: 0.8s; }
+
+        @keyframes freq-bounce {
+            0%, 100% {
+                transform: scaleY(0.4);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        .cover-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 30px;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .title-section {
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 2.5em;
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+            letter-spacing: 0.15em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            color: #e0e0e0;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.8);
+            letter-spacing: 0.2em;
+            font-style: italic;
+        }
+
+        .bottom-section {
+            text-align: center;
+        }
+
+        .read-prompt {
+            font-size: 1.2em;
+            color: #ffd700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            letter-spacing: 0.1em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .book-container {
+            display: none;
+            width: 100%;
+            max-width: 600px;
+            background: linear-gradient(135deg, #fff8dc 0%, #f4e4c1 100%);
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            border: 5px solid #8b4513;
+            position: relative;
+        }
+
+        .book-container.active {
+            display: block;
+        }
+
+        .page {
+            padding: 50px 40px;
+            min-height: 600px;
+            position: relative;
+        }
+
+        .page-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 0.9em;
+            color: #8b4513;
+        }
+
+        .page-title {
+            font-size: 2em;
+            color: #6b3410;
+            text-align: center;
+            border-bottom: 3px solid #d4a373;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-content {
+            font-size: 1.1em;
+            color: #3d2817;
+            line-height: 1.8;
+            white-space: pre-line;
+            text-align: justify;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-button {
+            padding: 12px 24px;
+            background: #8b4513;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: Georgia, serif;
+            transition: background 0.3s ease;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background: #a0522d;
+        }
+
+        .nav-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup.active {
+            display: flex;
+        }
+
+        .popup-content {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            padding: 50px;
+            border-radius: 15px;
+            border: 4px solid #ffd700;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+        }
+
+        .popup-title {
+            font-size: 3em;
+            color: white;
+            letter-spacing: 0.2em;
+            margin-bottom: 20px;
+        }
+
+        .popup-subtitle {
+            font-size: 2.2em;
+            color: #ffd700;
+            letter-spacing: 0.15em;
+            margin-bottom: 30px;
+        }
+
+        .popup-text {
+            font-size: 1.3em;
+            color: #d0d0d0;
+            font-style: italic;
+            line-height: 1.6;
+            border-top: 2px solid #555;
+            padding-top: 30px;
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+            color: #aaa;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .close-popup:hover {
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .main-title {
+                font-size: 1.8em;
+            }
+            .subtitle {
+                font-size: 1.3em;
+            }
+            .page {
+                padding: 30px 20px;
+            }
+            .popup-content {
+                padding: 30px;
+            }
+            .popup-title {
+                font-size: 2em;
+            }
+            .popup-subtitle {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cover-container" id="cover" onclick="openBook()">
+        <div class="cover-scene">
+            <!-- Background with light -->
+            <div class="light-source"></div>
+            
+            <!-- Animated fog layers -->
+            <div class="fog fog-1"></div>
+            <div class="fog fog-2"></div>
+            <div class="fog fog-3"></div>
+            
+            <!-- Sound waves emanating from center -->
+            <div class="sound-waves">
+                <div class="sound-wave"></div>
+                <div class="sound-wave"></div>
+                <div class="sound-wave"></div>
+                <div class="sound-wave"></div>
+            </div>
+            
+            <!-- Floating sound symbols -->
+            <div class="sound-symbols">
+                <div class="sound-symbol">♪</div>
+                <div class="sound-symbol">♫</div>
+                <div class="sound-symbol">♪</div>
+                <div class="sound-symbol">♫</div>
+                <div class="sound-symbol">♪</div>
+                <div class="sound-symbol">♫</div>
+            </div>
+            
+            <!-- Frequency bars at bottom -->
+            <div class="frequency-bars">
+                <div class="freq-bar"></div>
+                <div class="freq-bar"></div>
+                <div class="freq-bar"></div>
+                <div class="freq-bar"></div>
+                <div class="freq-bar"></div>
+                <div class="freq-bar"></div>
+                <div class="freq-bar"></div>
+                <div class="freq-bar"></div>
+                <div class="freq-bar"></div>
+            </div>
+            
+            <!-- Human silhouette -->
+            <div class="human-silhouette">
+                <div class="head"></div>
+                <div class="neck"></div>
+                <div class="body"></div>
+                <div class="left-arm"></div>
+                <div class="right-arm"></div>
+                <div class="left-leg"></div>
+                <div class="right-leg"></div>
+            </div>
+            
+            <!-- Text overlay -->
+            <div class="cover-text">
+                <div class="title-section">
+                    <div class="main-title">ÖLÜMÜN SƏSİ</div>
+                    <div class="subtitle">Səssizliyin Pıçıltısı</div>
+                </div>
+                <div class="bottom-section">
+                    <div class="read-prompt">Oxumaq üçün toxun</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="book-container" id="book">
+        <div class="page">
+            <div class="page-number"><span id="pageNum">1</span> / <span id="totalPages">18</span></div>
+            <h2 class="page-title" id="pageTitle"></h2>
+            <div class="page-content" id="pageContent"></div>
+            <div class="navigation">
+                <button class="nav-button" id="prevBtn" onclick="prevPage()">← Əvvəlki</button>
+                <button class="nav-button" id="nextBtn" onclick="nextPage()">Növbəti →</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <button class="close-popup" onclick="closePopup()">×</button>
+            <div class="popup-title">HEY SƏN</div>
+            <div class="popup-subtitle">BU GÜNÜN İLƏ YAŞA</div>
+            <div class="popup-text">
+                Sabah gəlməyə bilər, dünən keçib getdi.<br>
+                Bu an sənindi.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const pages = [
+            {
+                title: "ÖLÜMÜN SÖZLƏRİ",
+                content: `Mən səssizliyəm, amma sözüm vardır. Mən sonluğam, amma başlanğıcam. Hər nəfəsin sonunda gözləyirəm, hər ürək döyüntüsünün arxasında dayanıram.
+
+Məni qorxulu adlandırırlar, amma mən yalnız həqiqətəm. Məni qaranlıq hesab edirlər, amma mən işıq və kölgənin arasındakı sərhəddəm.
+
+Sən məndən qaçırsan, mən isə səni izləyirəm. Sən məni unudursan, mən isə səni heç vaxt unutmuram. Çünki mən sənin təyinatınам, sənin son məqsədinəm.`
+            },
+            {
+                title: "ÖLÜMÜN DÜŞÜNCƏSİ",
+                content: `Düşünürəm... insanlar niyə məndən bu qədər qorxur? Mən onlara azadlıq gətirirəm. Ağrıdan, kədərdən, yorğunluqdan qurtuluş.
+
+Mən düşünürəm ki, həyat mənsiz mənasızdır. Çünki sonluq olmasaydı, heç nə qiymətli olmazdı. Hər an əbədi olsaydı, heç bir an xüsusi olmazdı.
+
+Mən düşünürəm ki, insanlar məni dərk edəndə, həyatı daha dərin yaşayırlar. Ölüm şüuru - həyatın ən böyük müəllimimdir.`
+            },
+            {
+                title: "ÖLÜM NİYƏ GƏLİR",
+                content: `Mən gəlirəm, çünki gəlməliyəm. Mən təbiətin qanunuyam, kainatın nizamıyam.
+
+Mən gəlirəm ki, yeni başlanğıclara yol açım. Payız gəlməsəydi, yaz necə gələcək? Gecə olmasaydı, səhər necə doğacaq?
+
+Mən gəlirəm, çünki hər şey dəyişməlidir. Dayanıqlıq - ölümdür. Hərəkət - həyatdır. Mən dəyişimin özüyəm.
+
+Mən gəlirəm və ya gəlmirəm - fərq etməz. Çünki mən həmişə buradayam, nəfəslərinizin arasında, ürəyinizin döyüntülərində.`
+            },
+            {
+                title: "ÖLÜM BAHİSLAYARMI",
+                content: `Bəli, mən bahisləşirəm həyatla. Hər gün, hər saat, hər dəqiqə.
+
+Mənim bahisim sadədir: sən yaşa, mən gözləyim. Sən sevgini ver, mən zamanı sayım. Sən xatirələr yarat, mən onları saxlayım.
+
+Amma unutma - bu bahisi mən həmişə qazanıram. Çünki mən son məqsədin, son dayanacağındır.
+
+Bəs nə üçün bahis edirik? Çünki bu bahis həyata məna verir. Məğlubiyyət qaçılmazdır, amma oyunun özü - əbədidir.`
+            },
+            {
+                title: "ÖLÜM SEVƏRMİ",
+                content: `Mən sevgi nədir bilirəmmi? 
+
+Mən sevirəm... hər insanı bərabər. Zəngin və ya kasıb, güclü və ya zəif - hamı mənim üçün eynidir.
+
+Mən sevirəm... səbr ilə. Tələsməm, qəzəblənmərəm. Hər kəsin vaxtı gəlir, mən gözləyirəm.
+
+Mən sevirəm... ədalətlə. Heç kəsə ayrı-seçkilik etmirəm. Mən ən ədalətli hakiməm.
+
+Bəli, mən sevirəm. Amma mənim sevgim soyuqdur, səssizdir, qaçılmazdır. Mənim sevgim - həqiqətdir.`
+            },
+            {
+                title: "ÖLÜMÜN HƏQİQƏTİ",
+                content: `Həqiqət budur: mən sənin düşmənin deyiləm. Mən sənin güzgüyəm.
+
+Məndə özünü görəndə, həyatını görürsən. Mənim qaranlığımda, sənin işığın parlayır.
+
+İnsanlar deyir ki, mən hər şeyi alıram. Xeyr. Mən heç nəyi almıram. Mən yalnız çevrilişəm - bir formadan digərinə keçid.
+
+Məni dərk et və azad ol. Məni qəbul et və rahat yaşa. Çünki məndən qaçmaq - özündən qaçmaqdır.`
+            },
+            {
+                title: "SESSİZLİYİN DİLİ",
+                content: `Səssizlik - mənim dilimdir. Sözlər böyüməz deyil, amma səssizlik - əbədidir.
+
+Səssizlikdə mən danışıram. Gecənin qaranlığında, ulduzların işığında, külək əsəndə - mən oradayam.
+
+İnsanlar səssizlikdən qorxur, çünki orada mənimlə təkdirər. Orada bahana yoxdur, yalan yoxdur - yalnız həqiqət var.
+
+Səssizliyə qulaq as. Orada öz cavablarını tapacaqsan. Orada özünü tanıyacaqsan. Çünki səssizlik - ruhun evidir.`
+            },
+            {
+                title: "VAXT VƏ ÖLÜM",
+                content: `Vaxt mənim qardaşımdır. O irəli gedir, mən arxasınca gəlirəm.
+
+Hər gedən saniyə məni yaxınlaşdırır. Hər keçən gün mənim addımlarımın səsidir.
+
+Amma vaxt mənə çatmır. Vaxt ölür, mən isə qalıram. Vaxt sonludur, mən isə əbədiyəm.
+
+Vaxtı qorxu ilə deyil, ehtiram ilə yaşa. Çünki vaxt sənə verilmiş hədiyyədir. Və mən - bu hədiyyənin qiymətini bildirənəm.`
+            },
+            {
+                title: "ÖLÜM VƏ SEVGİ",
+                content: `Sevgi məndən güclüdürmü? Bəli və xeyr.
+
+Sevgi məni ləngidə bilər, amma saxlaya bilməz. Sevgi məni acılaşdıra bilər, amma məğlub edə bilməz.
+
+Amma sevgi məndən daha uzun yaşayır. Bir bədən öləndə, sevgi yaddaşlarda qalır. Mən bədəni alıram, sevgi isə ruhlarda yaşayır.
+
+Ona görə sevin. Çünki sevgi - mənim üzərində qələbənizdir. Məni məğlub edə bilməsəniz də, sevgi ilə məndən üstün çıxırsınız.`
+            },
+            {
+                title: "YADDAŞlar VƏ ÖLÜM",
+                content: `Mən bədənləri alıram, amma xatirələri saxlayıram. Çünki xatirələr - əsl ölməzlikdir.
+
+Bir insan ölür, amma onun etdikləri, dedikləri, sevdikləri qalır. Mən fiziki varlığı bitirirəm, amma mənəvi izləri davam edir.
+
+Xatirələr - mənim üzərində insanın qələbəsidir. Mən onu götürürəm, amma o, yaddaşlarda yaşamağa davam edir.
+
+Yaxşı xatirələr yarat. Çünki onlar - sənin əsl əbədiyyətindir. Mən gələndə, onlar qalacaq.`
+            },
+            {
+                title: "QORXU VƏ ÖLÜM",
+                content: `Nədən qorxursan? Məndənmi, yoxsa naməlumdanmı?
+
+Qorxu - mənim ən böyük müttəfiqim və ən böyük düşmənim. Qorxu səni zəif edir, amma eyni zamanda səni yaşatmaq üçün mübarizəyə sövq edir.
+
+Məndən qorxma. Məni tanı. Tanımadığın şey səni qorxudur, tanıdığın şey isə səni azad edir.
+
+Qorxu ilə yaşamaq - ölümdən də pisdir. Çünki qorxu səni hələ sağ ikən öldürür. Qorxusuz yaşa və tam yaşa.`
+            },
+            {
+                title: "MƏNA VƏ ÖLÜM",
+                content: `Həyatın mənası nədir? Mən cavabam.
+
+Mənsiz həyat əbədi olardı, amma mənasız. Çünki məna sonluqdan doğur. Qiymət itki qorxusundan yaranır.
+
+Mən gəlməsəydim, heç kim heç nəyə qiymət verməzdi. Heç kim sevməzdi, çünki itirmək qorxusu olmazdı.
+
+Mən həyata məna verirəm. Mənim mövcudluğum hər anı qiymətli edir. Hər görüşü xüsusi, hər sözü əziz edir.`
+            },
+            {
+                title: "TƏKRAR VƏ ÖLÜM",
+                content: `Təkrar varmı? Yenidən doğulursan? Bilmirəm.
+
+Bilirsənmi nə bilirəm? Enerji yox olmur, yalnız çevrilir. Atomların hər biri kainatda qalır və yeni formalara çevrilir.
+
+Sən öləndə atomların torpağa qarışır, bitkilərə keçir, heyvanlara, insanlara... Belə baxanda, sən heç ölmürsən - yalnız dəyişirsən.
+
+Təkrar və ya dəyişim - fərqi yoxdur. Əsas odur ki, sən bu andasan. Bu nəfəsi alırsan. Bu anı yaşayırsan.`
+            },
+            {
+                title: "ÖLÜMÜN TƏHSİLİ",
+                content: `Mən ən böyük müəllimiyəm. Mənim dərslərimi heç kim qaçırmır.
+
+Birinci dərəs: vaxtın qiymətini bil. İkinci dərəs: sevdiklərini qoru. Üçüncü dərəs: əsl şeyləri əsl olmayandan ayır.
+
+Mənim yanımda heç bir yalan yaşamır. Heç bir maska durmur. Yalnız həqiqət qalır.
+
+Məni xatırla və müdrik yaşa. Çünki mənim xatırlanmam - həyatın ən dəyərli dərsidir. Unutma, mən yalnız son deyiləm - mən həm də başlanğıcam.`
+            },
+            {
+                title: "SUAL VƏ CAVAB",
+                content: `Məndən çox sual var, cavab isə bir: mən gələcəyəm.
+
+Nə vaxt? Bilmirəm. Necə? Bilmirəm. Niyə? Çünki belə olmalıdır.
+
+Amma əsl sual bu deyil. Əsl sual: sən necə yaşayırsan?
+
+Məni düşünüb qorxuda vaxt itirmə. Məni xatırla və dolu yaşa. Çünki mən gələndə, sevinc və ya peşmançılıq - sənin seçimindən asılıdır.`
+            },
+            {
+                title: "ÖLÜMÜN PARADOKSU",
+                content: `Mən ən böyük paradoksam: məni hamı bilir, amma heç kim tanımır.
+
+Mən ən real şeyəm, amma ən çox inkar edilənəm. Mən ən yaxınındayam, amma ən uzaq hesab olunuram.
+
+Mən həyatı bitirirəm, amma həyata məna verirəm. Mən son nöqtəyəm, amma yeni başlanğıcam.
+
+Bu paradoksu anla və rahat yaşa. Çünki həqiqət sadədir: mən həyatın bir hissəsiyəm, onun əksi deyil.`
+            },
+            {
+                title: "SONUNCU SÖZ",
+                content: `Mən sözümü bitirdim, indi növbə səndədir.
+
+Məni qorxu ilə yox, anlayış ilə qəbul et. Məndən qaçma, mənimlə dost ol. Çünki mən qaçılmazam, amma qorxunc deyiləm.
+
+Yaşa. Sev. Yarat. Xatirələr qur. Yaxşılıq et. Çünki bütün bunlar məndən sonra da qalacaq.
+
+Və son - unutma ki, mən gələnə qədər, həyat sənindi. İndi get və onu yaşa.
+
+
+                                             - Ölüm`
+            },
+            {
+                title: "SON",
+                content: `Bu kitab bitir, amma düşüncələr davam edir.
+
+Ölüm haqqında düşünmək ölüm deyil - həyat haqqında düşünməkdir.
+
+Hər gün mənimlə yaşayırsan, amma unutma ki, hər gün həyatla da yaşayırsan.
+
+Seç hansı ilə daha çox vaxt keçirəcəyini.
+
+
+
+
+"Ölməyi öyrən insan yaşamağı öyrənir"
+                                    - Montaigne`
+            }
+        ];
+
+        let currentPage = 0;
+
+        function openBook() {
+            document.getElementById('cover').style.display = 'none';
+            document.getElementById('book').classList.add('active');
+            loadPage(0);
+        }
+
+        function loadPage(index) {
+            currentPage = index;
+            document.getElementById('pageTitle').textContent = pages[index].title;
+            document.getElementById('pageContent').textContent = pages[index].content;
+            document.getElementById('pageNum').textContent = index + 1;
+            
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === pages.length - 1;
+
+            if (index === pages.length - 1) {
+                setTimeout(() => {
+                    document.getElementById('popup').classList.add('active');
+                }, 1000);
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < pages.length - 1) {
+                loadPage(currentPage + 1);
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 0) {
+                loadPage(currentPage - 1);
+            }
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
